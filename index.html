@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caixas de ferramentas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div><h1>Caixas de ferramentas</h1><p class="sub">Laboratório Instalações Industriais</p></div>
+  <span id="st" class="badge">…</span>
+ </header>
+
+ <!-- ALUNO: tela inicial -->
+ <section id="home">
+  <button class="pri big" id="scan">Escanear QR code da caixa</button>
+  <video id="cam" playsinline muted hidden></video>
+  <button id="stopcam" hidden>Fechar câmera</button>
+  <p class="nota">Se o scanner não abrir, use a câmera do celular no QR code da caixa, ou escolha aqui:</p>
+  <div class="m21">
+   <div><label for="sala">Sala</label><input id="sala" placeholder="Ex.: Sala 1"></div>
+   <div><label for="cxn">Caixa</label><input id="cxn" type="number" min="1" max="12" inputmode="numeric"></div>
+  </div>
+  <div class="bar"><button id="abrir">Abrir caixa</button><button id="aprof">Área do professor</button></div>
+ </section>
+
+ <!-- ALUNO: retirada -->
+ <section id="retirar" hidden>
+  <button id="voltar1">← Voltar</button>
+  <h2 id="rtit"></h2>
+  <div class="m21">
+   <div><label for="rnome">Nome</label><input id="rnome" autocomplete="name"></div>
+   <div><label for="rturma">Turma</label><input id="rturma"></div>
+  </div>
+  <p class="nota" id="rdh"></p>
+  <label>Ferramentas que você está pegando</label>
+  <div id="ritens"></div>
+  <label for="rfoto">Foto da ferramenta (até 3) – será mostrada no comprovante</label>
+  <input id="rfoto" type="file" accept="image/*" capture="environment" multiple>
+  <div id="rprev" class="prev"></div>
+  <label class="chk"><input type="checkbox" id="rlgpd"><span>Autorizo o uso do meu nome e das fotos somente para o controle de empréstimo do laboratório (LGPD). Fotografe apenas a ferramenta, sem pessoas.</span></label>
+  <button class="pri big" id="rok">Confirmar retirada</button>
+ </section>
+
+ <!-- ALUNO: comprovante -->
+ <section id="comp" hidden>
+  <div class="comp" id="cbody"></div>
+  <p class="nota">Mostre esta tela ao professor. Devolva as ferramentas ao final da aula.</p>
+  <button class="big" id="nova">Nova retirada</button>
+ </section>
+
+ <!-- PROFESSOR -->
+ <section id="prof" hidden>
+  <button id="voltar2">← Início</button>
+  <div id="gate">
+   <h2>Área do professor</h2>
+   <div class="m21"><div><label for="pem">E-mail</label><input id="pem" type="email" autocomplete="username"></div><div><label for="pps">Senha</label><input id="pps" type="password" autocomplete="current-password"></div></div>
+   <div class="bar"><button class="pri" id="pin">Entrar</button></div>
+   <p class="nota" id="perr"></p>
+  </div>
+  <div id="pa" hidden>
+   <nav class="tabs">
+    <button data-t="painel" class="on">Painel</button><button data-t="conf">Conferência</button><button data-t="falt">Faltando</button><button data-t="lista">Lista</button><button data-t="hist">Histórico</button>
+   </nav>
+
+   <section id="painel">
+    <div class="bar"><label class="chk"><input type="checkbox" id="pdev"><span>Mostrar devolvidas</span></label><button id="limpar">Apagar devolvidas há +30 dias</button><a href="qrcodes.html" target="_blank">QR codes</a><button id="sair">Sair</button></div>
+    <div id="pl"></div>
+   </section>
+
+   <section id="conf" hidden>
+    <label>Caixa (toque para trocar)</label>
+    <div id="cxs" class="cxs"></div>
+    <p class="nota">Verde: última conferência completa. Vermelho: com falta (o número é a quantidade de unidades). Cinza: ainda sem conferência.</p>
+    <div class="meta2">
+     <div><label for="data">Data</label><input id="data" type="date"></div>
+     <div><label for="resp">Responsável</label><input id="resp" placeholder="Nome" autocomplete="name"></div>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="tw"><table>
+     <thead><tr><th class="n">Nº</th><th>Ferramenta</th><th class="c">Qtd.</th><th class="c">Conferido</th><th class="c">Falta</th></tr></thead>
+     <tbody id="rows"></tbody>
+    </table></div>
+    <div class="bar">
+     <button id="add">+ Ferramenta extra</button><button id="allsim">Marcar restantes como Sim</button><button id="copy">Copiar relatório</button><button id="print">Imprimir</button><button id="clear">Descartar</button><button class="pri" id="fin">Finalizar e salvar</button>
+    </div>
+   </section>
+
+   <section id="falt" hidden><p class="nota">O que faltou na última conferência de cada caixa.</p><div id="fl"></div></section>
+
+   <section id="lista" hidden>
+    <p class="nota">Edite a lista de ferramentas. "Da cx" e "Até cx" limitam as caixas em que a ferramenta aparece (vazio = todas, de 1 a 12). <b>＋↑</b> insere uma linha acima; <b>Adicionar no fim</b> acrescenta ao final.</p>
+    <div class="er eh"><span>Ferramenta</span><span>Qtd.</span><span>Da cx</span><span>Até cx</span><span></span><span></span></div>
+    <div id="ed"></div>
+    <div class="bar"><button id="addfim">+ Adicionar no fim</button><button id="padrao">Restaurar lista padrão</button><button class="pri" id="salvarlista">Salvar lista</button></div>
+   </section>
+
+   <section id="hist" hidden>
+    <div class="meta2"><div><label for="fc">Filtrar caixa nº</label><input id="fc" type="number" min="1" max="12" inputmode="numeric" placeholder="Todas"></div></div>
+    <div id="hl"></div>
+   </section>
+  </div>
+ </section>
+</div>
+<div id="msg" role="status"></div>
+<script type="module" src="script.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

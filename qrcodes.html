@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR codes das caixas</title><link rel="stylesheet" href="style.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}.qc{background:#fff;color:#000;border:1px solid #999;border-radius:8px;padding:12px;text-align:center;break-inside:avoid}.qc div{display:flex;justify-content:center}.qc b{display:block;margin-top:6px;font-size:1.1rem}textarea,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}@media print{.ctl{display:none}body{background:#fff}}</style></head>
+<body><div class="wrap">
+<div class="ctl">
+<h1>QR codes das caixas</h1>
+<p class="nota">Um QR code para cada caixa de cada sala. Cole as etiquetas impressas nas caixas.</p>
+<label for="base">Endereço do app (index.html)</label><input id="base">
+<label for="salas">Salas (uma por linha)</label><textarea id="salas" rows="3">Sala 1</textarea>
+<label for="n">Número de caixas por sala (1 a 12)</label><input id="n" type="number" min="1" max="12" value="12">
+<div class="bar"><button class="pri" id="g">Gerar</button><button onclick="print()">Imprimir</button></div>
+</div>
+<div class="grid" id="out"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$("base").value=location.href.replace(/[^/]*$/,"")+"index.html";
+$("g").onclick=()=>{const o=$("out");o.innerHTML="";const n=Math.min(12,Math.max(1,+$("n").value||12));
+ $("salas").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(s=>{for(let c=1;c<=n;c++){
+  const d=document.createElement("div");d.className="qc";const q=document.createElement("div");d.appendChild(q);
+  new QRCode(q,{text:$("base").value+"?sala="+encodeURIComponent(s)+"&caixa="+c,width:170,height:170});
+  const b=document.createElement("b");b.textContent=s+" · Caixa "+(c<10?"0"+c:c);d.appendChild(b);o.appendChild(d)}})};
+</script></body></html>
